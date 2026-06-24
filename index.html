@@ -1,28 +1,197 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Ayham</title>
-        <style>
-            body{
-                background-color: black;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                margin-top: 50px;
-            }
-            a{
-                font-size: 30px;
-                margin-bottom: 20px;
-            }
-        </style>
-    </head>
+<head>
+    <title>Ayham</title>
+    <style>
+        *{
+            margin: 0px;
+        }
+        body{
+            background-color: black;
+        }
+        header{
+            width: 100%;
+            height: 100%;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            border-radius: 50px;
+            font-size: 25px;
+            font-weight: bold;
+            padding: 10px;
+            /*width: 15%;*/
+            margin-left: 5px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .selectedButton{
+            background-color: rgb(98, 98, 98);
+        }
+        main{
+            padding-left: 50px;
+        }
+        socials{
+            padding-left: 50px;
+            padding-top: 100px;
+        }
+        sites{
+            padding-left: 50px;
+            padding-top: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+        files{
+            padding-left: 50px;
+            padding-top: 100px;
+        }
+        gallery{
+            padding-left: 50px;
+            padding-top: 100px;
+        }
+        h1{
+            color: white;
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-top: 100px;
+        }
+        p{
+            color: white;
+            font-size: 25px;
+            width: 90%;
+            margin-bottom: 10px;
+        }
+        a{
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
 
-    <body>
+
+
+        @media (max-width: 1080px) {
+        body.mobile {
+        h1{
+            color: white;
+            font-size: 100px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-top: 100px;
+        }
+        p{
+            color: white;
+            font-size: 50px;
+            width: 90%;
+            margin-bottom: 50px;
+        }
+        a{
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        header{
+            width: 100%;
+            height: 100%;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            border-radius: 50px;
+            font-size: 40px;
+            font-weight: bold;
+            padding: 10px;
+            width: 100%;
+            height: 200px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        a{
+            font-size: 100px;
+            margin-top: 30px;
+        }
+        }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <button id="mainButton" class="selectedButton" onclick="changePage('main')">Main</button>
+            <button id="socialsButton" onclick="changePage('socials')">Socials</button>
+        <button id="sitesButton" onclick="changePage('sites')">Websites</button>
+        <button id="filesButton" onclick="changePage('files')">Files</button>
+        <button id="galleryButton" onclick="changePage('gallery')">Gallery</button>
+    </header>
+
+    <main id="main" style="display: block;">
+        <h1>Hi</h1>
+        <p>I don't really know what to put in here, but the date is 24/6/2026, my first ministerial test is on the 4th of july (what a shitty coincidence).</p>
+        <p>I have like 350 pages to memorize within around 14 days and i can't for the life of me focus on studying and that's actually why im writing this and coding this site lmao.</p>
+    
+        <h1>What is this site?</h1>
+        <p>Just somewhere where i can say and do whatever i want (almost, still have to comply with github's ToS).</p>
+        <p>Basically a personal website that hold all of my stuff that im okay with being public.</p>
+    
+        <h1>Why does it look shitty?</h1>
+        <p>):</p>
+        <p>I'll fix it soon enough.</p>
+    </main>
+
+    <sites id="sites" style="display: none;">
         <a href="https://kkodevv.github.io/dg">Delbar Gustav</a>
         <a href="https://kkodevv.github.io/files">Files</a>
         <a href="https://kkodevv.github.io/hio">Hole in One</a>
-    </body>
+    </sites>
 
+    <socials id="socials" style="display: none;">
+        <p>Nothing to see here.</p>
+    </socials>
+
+    <files id="files" style="display: none;">
+        <p>Nothing to see here.</p>
+    </files>
+
+    <gallery id="gallery" style="display: none;">
+        <p>Nothing to see here.</p>
+    </gallery>
+</body>
+
+<script>
+    function isMobile() {
+        return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    }
+    if (isMobile()) {
+        document.body.classList.add("mobile");
+        scrollToShow = 330
+    }
+
+    var currentPage = "main"
+    const mainButton = document.getElementById("mainButton");
+    const sitesButton = document.getElementById("sitesButton");
+    const filesButton = document.getElementById("filesButton");
+    const galleryButton = document.getElementById("galleryButton");
+
+    function changePage(toPage) {
+        if (currentPage != toPage) {
+            const page = document.getElementById(toPage);
+            const currentPageElement = document.getElementById(currentPage);
+
+            page.style.display = "block"
+            currentPageElement.style.display = "none"
+            if (toPage == "sites" || toPage == "socials") {
+                page.style.display = "flex"
+            }
+            document.getElementById(toPage+"Button").classList.add("selectedButton")
+            document.getElementById(currentPage+"Button").classList.remove("selectedButton")
+
+            currentPage = toPage
+        }
+    }
+</script>
 </html>
 <!-- Made by Ayham J. -->
